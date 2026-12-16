@@ -685,6 +685,7 @@ JNIEXPORT jlong JNICALL Java_org_newsclub_net_unix_NativeUnixSocket_mmap
         handle = (HANDLE)_get_osfhandle(fdHandle);
     } else {
         haveFd = false;
+        CK_ARGUMENT_POTENTIALLY_UNUSED(haveFd);
     }
 
     if(handle == NULL || handle == INVALID_HANDLE_VALUE) {
