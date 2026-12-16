@@ -14,7 +14,7 @@ fi
 
 for toolchain in $(ls -1 | grep '\.xctoolchain$'); do
     echo Installing "$toolchain" ... 
-    ( cd "$toolchainsPath" ; ln -sf "$pwd/$toolchain" )
+    ( cd "$toolchainsPath" ; rm -f "$toolchain" ; ln -sf "$pwd/$toolchain" )
 done
 echo
 
