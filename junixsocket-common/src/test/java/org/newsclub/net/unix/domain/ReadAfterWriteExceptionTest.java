@@ -25,9 +25,10 @@ import com.kohlschutter.annotations.compiletime.SuppressFBWarnings;
 
 @AFSocketCapabilityRequirement(AFSocketCapability.CAPABILITY_UNIX_DOMAIN)
 @SuppressFBWarnings("NM_SAME_SIMPLE_NAME_AS_SUPERCLASS")
-public final class ReadAfterWriteExceptionTest extends org.newsclub.net.unix.ReadAfterWriteExceptionTest<AFUNIXSocketAddress> {
+public final class ReadAfterWriteExceptionTest extends
+    org.newsclub.net.unix.ReadAfterWriteExceptionTest<AFUNIXSocketAddress> {
 
-    public ReadAfterWriteExceptionTest() {
-        super(AFUNIXAddressSpecifics.INSTANCE);
-    }
+  public ReadAfterWriteExceptionTest() {
+    super(AFUNIXAddressSpecifics.INSTANCE);
+  }
 }

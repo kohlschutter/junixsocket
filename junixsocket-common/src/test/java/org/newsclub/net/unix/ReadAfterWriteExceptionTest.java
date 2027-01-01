@@ -36,10 +36,13 @@ import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
 
 import org.junit.jupiter.api.Test;
+import org.opentest4j.AssertionFailedError;
 
 public abstract class ReadAfterWriteExceptionTest<A extends SocketAddress> extends
     SocketTestBase<A> {
   private static final byte[] DATA = "Hello".getBytes(StandardCharsets.UTF_8);
+  private Semaphore serverReadySema = new Semaphore(0);
+  private Semaphore connectionClosedSema = new Semaphore(0);
 
   protected ReadAfterWriteExceptionTest(AddressSpecifics<A> asp) {
     super(asp);
@@ -48,33 +51,39 @@ public abstract class ReadAfterWriteExceptionTest<A extends SocketAddress> exten
   @Test
   public void testReadAfterWriteException() {
     assertTimeoutPreemptively(Duration.ofSeconds(2), () -> {
-      Semaphore connectionClosedSema = new Semaphore(0);
 
       CompletableFuture<Throwable> exceptionFuture = new CompletableFuture<>();
-      try (ServerThread serverThread = new TestServerThread(connectionClosedSema, exceptionFuture);
-          Socket sock = connectTo(serverThread.getServerAddress()); //
-          OutputStream out = sock.getOutputStream()) {
-        out.write(DATA);
-      } finally {
-        connectionClosedSema.release();
-      }
+      try (ServerThread serverThread = new TestServerThread(exceptionFuture)) {
+        try {
+          try (Socket sock = connectTo(serverThread.getServerAddress()); //
+              OutputStream out = sock.getOutputStream()) {
+            out.write(DATA);
+          }
+          assertTrue(serverThread.isAlive());
+        } finally {
+          connectionClosedSema.release();
+        }
 
-      Throwable exc = exceptionFuture.get(2, TimeUnit.SECONDS);
-      if (exc != null) {
-        throw exc;
+        Throwable exc = exceptionFuture.get(2, TimeUnit.SECONDS);
+        if (exc != null) {
+          throw exc;
+        }
       }
     });
   }
 
   private final class TestServerThread extends ServerThread {
-    private final Semaphore connectionClosedSema;
     private final CompletableFuture<Throwable> exceptionFuture;
 
-    public TestServerThread(Semaphore connectionSema, CompletableFuture<Throwable> exceptionFuture)
-        throws IOException, InterruptedException {
+    public TestServerThread(CompletableFuture<Throwable> exceptionFuture) throws IOException,
+        InterruptedException {
       super();
-      this.connectionClosedSema = connectionSema;
       this.exceptionFuture = exceptionFuture;
+    }
+
+    @Override
+    protected void onServerReady() {
+      serverReadySema.release();
     }
 
     @Override
@@ -118,6 +127,11 @@ public abstract class ReadAfterWriteExceptionTest<A extends SocketAddress> exten
       } finally {
         exceptionFuture.complete(null);
       }
+    }
+
+    @Override
+    protected void handleAcceptFailure(Socket sock) throws IOException {
+      exceptionFuture.complete(new AssertionFailedError("accept failed"));
     }
   }
 }
