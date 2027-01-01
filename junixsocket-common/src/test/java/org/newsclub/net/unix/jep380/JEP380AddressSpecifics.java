@@ -150,7 +150,7 @@ public final class JEP380AddressSpecifics implements AddressSpecifics<SocketAddr
 
   @Override
   public Socket newSocket() throws IOException {
-    throw new TestAbortedNotAnIssueException("unsupported by Java SDK Unix Domain sockets");
+    return new SocketChannelSocket(newSocketChannel());
   }
 
   @Override
@@ -160,7 +160,7 @@ public final class JEP380AddressSpecifics implements AddressSpecifics<SocketAddr
 
   @Override
   public ServerSocket newServerSocket() throws IOException {
-    throw new TestAbortedNotAnIssueException("unsupported by Java SDK Unix Domain sockets");
+    return new ServerSocketChannelServerSocket(newServerSocketChannel());
   }
 
   @Override
@@ -201,12 +201,16 @@ public final class JEP380AddressSpecifics implements AddressSpecifics<SocketAddr
 
   @Override
   public ServerSocket newServerSocketBindOn(SocketAddress addr) throws IOException {
-    throw new TestAbortedNotAnIssueException("unsupported by Java SDK Unix Domain sockets");
+    ServerSocketChannel ssc = newServerSocketChannel();
+    ssc.bind(addr);
+    return new ServerSocketChannelServerSocket(ssc);
   }
 
   @Override
   public Socket connectTo(SocketAddress addr) throws IOException {
-    throw new TestAbortedNotAnIssueException("unsupported by Java SDK Unix Domain sockets");
+    SocketChannel sc = newSocketChannel();
+    sc.connect(addr);
+    return new SocketChannelSocket(sc);
   }
 
   @Override
