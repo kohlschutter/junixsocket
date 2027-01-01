@@ -235,6 +235,17 @@ public abstract class SocketTestBase<A extends SocketAddress> { // NOTE: needs t
     protected abstract void handleConnection(Socket sock) throws IOException;
 
     /**
+     * Callback used to handle a failed accept.
+     * 
+     * After returning from this call, the socket is closed.
+     * 
+     * @param sock The socket.
+     * @throws IOException upon error.
+     */
+    protected void handleAcceptFailure(Socket sock) throws IOException {
+    }
+
+    /**
      * Called from within {@link #handleConnection(Socket)} to tell the server to no longer accept
      * new calls and to terminate the server thread.
      *
@@ -304,6 +315,8 @@ public abstract class SocketTestBase<A extends SocketAddress> { // NOTE: needs t
 
         if (acceptSuccess) {
           handleConnection(sock);
+        } else {
+          handleAcceptFailure(sock);
         }
       } catch (IOException e) { // NOPMD.ExceptionAsFlowControl
         if (!acceptSuccess) {
