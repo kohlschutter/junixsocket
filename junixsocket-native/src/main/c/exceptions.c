@@ -180,27 +180,15 @@ void throwErrnumException1(JNIEnv* env, int errnum, jobject fdToClose, jboolean 
             break;
         case ENOTCONN:
             exceptionType = kExceptionNotConnectedSocketException;
-            if(fdToClose != NULL) {
-                _closeFd(env, fdToClose, -1);
-            }
             break;
         case EPIPE:
             exceptionType = kExceptionBrokenPipeSocketException;
-            if(fdToClose != NULL) {
-                _closeFd(env, fdToClose, -1);
-            }
             break;
         case ECONNRESET:
             exceptionType = kExceptionConnectionResetSocketException;
-            if(fdToClose != NULL) {
-                _closeFd(env, fdToClose, -1);
-            }
             break;
         case ECONNREFUSED:
             exceptionType = kExceptionConnectionRefusedSocketException;
-            if(fdToClose != NULL) {
-                _closeFd(env, fdToClose, -1);
-            }
             break;
 #if ECLOSED
         case ECLOSED:

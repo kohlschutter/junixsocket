@@ -119,8 +119,7 @@ final class InterruptibleChannelUtil {
       }
     }
 
-    if (e instanceof SocketClosedException || e instanceof ClosedChannelException
-        || e instanceof BrokenPipeSocketException) {
+    if (e instanceof SocketClosedException || e instanceof ClosedChannelException) {
       Thread t = Thread.currentThread();
 
       if (e instanceof SocketClosedByInterruptException

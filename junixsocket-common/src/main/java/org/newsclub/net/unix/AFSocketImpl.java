@@ -314,8 +314,7 @@ public abstract class AFSocketImpl<A extends AFSocketAddress> extends SocketImpl
               continue virtualThreadLoop;
             }
           }
-        } catch (NotConnectedSocketException | SocketClosedException // NOPMD.ExceptionAsFlowControl
-            | BrokenPipeSocketException e) {
+        } catch (NotConnectedSocketException | SocketClosedException e) { // NOPMD.ExceptionAsFlowControl
           try {
             close();
           } catch (Exception e2) {
@@ -563,8 +562,7 @@ public abstract class AFSocketImpl<A extends AFSocketAddress> extends SocketImpl
                 }
               }
               throw e;
-            } catch (NotConnectedSocketException | SocketClosedException
-                | BrokenPipeSocketException e) {
+            } catch (NotConnectedSocketException | SocketClosedException e) {
               try {
                 close();
               } catch (Exception e2) {
@@ -894,8 +892,7 @@ public abstract class AFSocketImpl<A extends AFSocketAddress> extends SocketImpl
               continue virtualThreadLoop;
             }
           } while (checkWriteInterruptedException(0));
-        } catch (NotConnectedSocketException | SocketClosedException
-            | BrokenPipeSocketException e) {
+        } catch (NotConnectedSocketException | SocketClosedException e) {
           try {
             forceCloseSocket();
           } catch (Exception e2) {
@@ -983,8 +980,7 @@ public abstract class AFSocketImpl<A extends AFSocketAddress> extends SocketImpl
                 throw new IOException("Unspecific error while writing");
               }
             }
-          } catch (NotConnectedSocketException | SocketClosedException
-              | BrokenPipeSocketException e) {
+          } catch (NotConnectedSocketException | SocketClosedException e) {
             try {
               forceCloseSocket();
             } catch (Exception e2) {
