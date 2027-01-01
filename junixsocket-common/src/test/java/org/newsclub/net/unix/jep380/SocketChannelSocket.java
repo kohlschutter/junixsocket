@@ -33,6 +33,8 @@ import java.util.Objects;
 
 import org.newsclub.net.unix.SocketClosedException;
 
+import com.kohlschutter.annotations.compiletime.SuppressFBWarnings;
+
 /**
  * Wraps a blocking {@link SocketChannel} as a {@link Socket}. Mostly for testing purposes.
  *
@@ -45,6 +47,7 @@ public final class SocketChannelSocket extends Socket {
   private final InputStream in;
   private final OutputStream out;
 
+  @SuppressFBWarnings({"EI_EXPOSE_REP2", "UNENCRYPTED_SOCKET"})
   public SocketChannelSocket(SocketChannel channel) throws SocketException {
     super((SocketImpl) null);
     this.channel = Objects.requireNonNull(channel);
@@ -55,16 +58,19 @@ public final class SocketChannelSocket extends Socket {
     this.out = new SocketChannelOutputStream(channel);
   }
 
+  @SuppressFBWarnings("EI_EXPOSE_REP")
   @Override
   public InputStream getInputStream() {
     return in;
   }
 
+  @SuppressFBWarnings("EI_EXPOSE_REP")
   @Override
   public OutputStream getOutputStream() {
     return out;
   }
 
+  @SuppressFBWarnings("EI_EXPOSE_REP")
   @Override
   public SocketChannel getChannel() {
     return channel;

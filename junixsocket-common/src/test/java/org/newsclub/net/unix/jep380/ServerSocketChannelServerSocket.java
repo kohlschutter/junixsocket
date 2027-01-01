@@ -27,6 +27,8 @@ import java.util.Objects;
 
 import org.newsclub.net.unix.SocketClosedException;
 
+import com.kohlschutter.annotations.compiletime.SuppressFBWarnings;
+
 /**
  * Wraps a blocking {@link ServerSocketChannel} as a {@link ServerSocket}. Mostly for testing
  * purposes.
@@ -37,6 +39,7 @@ import org.newsclub.net.unix.SocketClosedException;
 public final class ServerSocketChannelServerSocket extends ServerSocket {
   private final ServerSocketChannel channel;
 
+  @SuppressFBWarnings({"EI_EXPOSE_REP2", "UNENCRYPTED_SERVER_SOCKET"})
   public ServerSocketChannelServerSocket(ServerSocketChannel channel) throws IOException {
     super();
     this.channel = Objects.requireNonNull(channel);
@@ -64,6 +67,7 @@ public final class ServerSocketChannelServerSocket extends ServerSocket {
     channel.bind(endpoint, backlog);
   }
 
+  @SuppressFBWarnings("EI_EXPOSE_REP")
   @Override
   public ServerSocketChannel getChannel() {
     return channel;

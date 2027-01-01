@@ -41,8 +41,8 @@ import org.opentest4j.AssertionFailedError;
 public abstract class ReadAfterWriteExceptionTest<A extends SocketAddress> extends
     SocketTestBase<A> {
   private static final byte[] DATA = "Hello".getBytes(StandardCharsets.UTF_8);
-  private Semaphore serverReadySema = new Semaphore(0);
-  private Semaphore connectionClosedSema = new Semaphore(0);
+  private final Semaphore serverReadySema = new Semaphore(0);
+  private final Semaphore connectionClosedSema = new Semaphore(0);
 
   protected ReadAfterWriteExceptionTest(AddressSpecifics<A> asp) {
     super(asp);
@@ -91,7 +91,7 @@ public abstract class ReadAfterWriteExceptionTest<A extends SocketAddress> exten
       try {
         try (OutputStream out = sock.getOutputStream(); //
             InputStream in = sock.getInputStream()) {
-          connectionClosedSema.tryAcquire(1, TimeUnit.SECONDS);
+          assertTrue(connectionClosedSema.tryAcquire(1, TimeUnit.SECONDS));
 
           try {
             out.write(DATA);
