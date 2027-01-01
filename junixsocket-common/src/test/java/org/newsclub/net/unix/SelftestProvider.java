@@ -95,6 +95,10 @@ public class SelftestProvider {
 
     registerTest(org.newsclub.net.unix.domain.ReadWriteTest.class);
 
+    registerTest(org.newsclub.net.unix.domain.ReadAfterWriteExceptionTest.class);
+    registerTestJavaInet(org.newsclub.net.unix.java.ReadAfterWriteExceptionTest.class);
+    registerTestJEP380(org.newsclub.net.unix.jep380.ReadAfterWriteExceptionTest.class);
+
     registerTest(org.newsclub.net.unix.domain.SelectorTest.class);
     registerTestJavaInet(org.newsclub.net.unix.java.SelectorTest.class);
 
